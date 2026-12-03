@@ -35,8 +35,10 @@ module SriFacturacion
 
     # factura: una Models::Factura o una Models::NotaCredito.
     def initialize(factura, clave_acceso:, numero_autorizacion: nil, fecha_autorizacion: nil, ambiente: "1",
-                   verification_url: nil, qr_content: nil, footer: nil)
+                   verification_url: nil, qr_content: nil, footer: nil, info_extra: [])
       @factura = factura
+      # Fields the system adds to the XML (e.g. "RUC Proveedor"): the RIDE shows them too.
+      @info_extra = Array(info_extra)
       @nota_credito = factura.is_a?(Models::NotaCredito)
       @footer = footer || Configuration::DEFAULT_RIDE_FOOTER
       @clave_acceso = clave_acceso.to_s
@@ -347,18 +349,24 @@ module SriFacturacion
       end
     end
 
-    def draw_additional_info(pdf)
-      return unless @factura.info_adicional.respond_to?(:any?) && @factura.info_adicional.any?
-
-      pdf.move_down 16
-      section_label(pdf, "INFORMACIÓN ADICIONAL")
-      rows = @factura.info_adicional.map do |item|
+    # The comprobante's own fields, then those the system added to the XML.
+    def additional_rows
+      own = @factura.info_adicional.respond_to?(:map) ? @factura.info_adicional : []
+      (own + @info_extra).map do |item|
         if item.respond_to?(:fetch)
           [item[:nombre] || item["nombre"], item[:valor] || item["valor"]]
         else
           ["Info", item.to_s]
         end
       end
+    end
+
+    def draw_additional_info(pdf)
+      rows = additional_rows
+      return if rows.empty?
+
+      pdf.move_down 16
+      section_label(pdf, "INFORMACIÓN ADICIONAL")
 
       pdf.table(rows, width: pdf.bounds.width,
                       cell_style: { size: 8, padding: [5, 7], borders: [:bottom], border_width: 0.5, border_color: BORDER },

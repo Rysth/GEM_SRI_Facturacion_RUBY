@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.3] - 2026-12-02
+
+### Fixed
+- El RIDE muestra en «Información adicional» los campos que el sistema agrega al XML, como el
+  **RUC Proveedor**: antes solo salía en el XML.
+
 ## [0.2.2] - 2026-12-02
 
 ### Fixed

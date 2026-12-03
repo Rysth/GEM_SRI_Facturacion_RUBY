@@ -78,6 +78,14 @@ RSpec.describe SriFacturacion::Client do
     expect(doc.at_xpath("//infoFactura/importeTotal").text).to eq("30.00")
   end
 
+  it "el RIDE muestra el RUC del proveedor que va en el XML" do
+    SriFacturacion.configuration.proveedor_ruc = "1790012345001"
+    factura = build_sample_factura
+    ride = SriFacturacion::Ride.new(factura, clave_acceso: "1" * 49, info_extra: client.send(:info_extra, factura))
+    expect(ride.send(:additional_rows)).to include(["RUC Proveedor", "1790012345001"])
+    expect(client.ride_pdf(factura, clave_acceso: client.firmar(factura)[:clave_acceso])).to start_with("%PDF")
+  end
+
   it "genera el RIDE de una factura y de una nota de crédito" do
     factura_pdf = client.ride_pdf(build_sample_factura, clave_acceso: client.firmar(build_sample_factura)[:clave_acceso])
     nota = build_sample_nota_credito

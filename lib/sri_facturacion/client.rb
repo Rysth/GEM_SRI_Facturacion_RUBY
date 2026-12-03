@@ -115,7 +115,8 @@ module SriFacturacion
     def ride_pdf(comprobante, clave_acceso:, numero_autorizacion: nil, fecha_autorizacion: nil)
       Ride.new(comprobante, clave_acceso: clave_acceso, numero_autorizacion: numero_autorizacion,
                             fecha_autorizacion: fecha_autorizacion, ambiente: ambiente_de(clave_acceso),
-                            verification_url: @config.ride_verification_url, footer: @config.ride_footer).render
+                            verification_url: @config.ride_verification_url, footer: @config.ride_footer,
+                            info_extra: info_extra(comprobante)).render
     end
 
     # Solo construye el XML sin firmar (útil para previsualizar).
