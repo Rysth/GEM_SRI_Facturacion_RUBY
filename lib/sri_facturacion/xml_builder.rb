@@ -12,7 +12,7 @@ module SriFacturacion
     FACTURA_VERSION = "1.1.0"
     COD_DOC_FACTURA = "01"
 
-    # info_extra: campos adicionales que agrega el sistema (p. ej. RUCProveedorSistema).
+    # info_extra: campos adicionales que agrega el sistema (p. ej. "RUC Proveedor").
     def initialize(factura, clave_acceso:, ambiente:, tipo_emision: "1", info_extra: [])
       @factura = factura
       @clave_acceso = clave_acceso

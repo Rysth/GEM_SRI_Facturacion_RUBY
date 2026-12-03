@@ -18,7 +18,7 @@ module SriFacturacion
     NOTA_CREDITO_VERSION = "1.1.0"
     COD_DOC_NOTA_CREDITO = "04"
 
-    # info_extra: campos adicionales que agrega el sistema (p. ej. RUCProveedorSistema).
+    # info_extra: campos adicionales que agrega el sistema (p. ej. "RUC Proveedor").
     def initialize(nota_credito, clave_acceso:, ambiente:, tipo_emision: "1", info_extra: [])
       @nc = nota_credito
       @clave_acceso = clave_acceso

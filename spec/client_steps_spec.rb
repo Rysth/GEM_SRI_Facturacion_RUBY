@@ -55,13 +55,13 @@ RSpec.describe SriFacturacion::Client do
   it "agrega el RUC del proveedor del sistema una sola vez" do
     SriFacturacion.configuration.proveedor_ruc = "1790012345001"
     doc = Nokogiri::XML(client.firmar(build_sample_factura)[:xml_firmado])
-    campos = doc.xpath("//campoAdicional[@nombre='RUCProveedorSistema']")
+    campos = doc.xpath("//campoAdicional[@nombre='RUC Proveedor']")
     expect(campos.map(&:text)).to eq(["1790012345001"])
   end
 
   it "sin RUC de proveedor configurado no agrega el campo" do
     doc = Nokogiri::XML(client.firmar(build_sample_factura)[:xml_firmado])
-    expect(doc.at_xpath("//campoAdicional[@nombre='RUCProveedorSistema']")).to be_nil
+    expect(doc.at_xpath("//campoAdicional[@nombre='RUC Proveedor']")).to be_nil
   end
 
   it "respeta los montos de línea que manda el sistema (precio al público exacto)" do

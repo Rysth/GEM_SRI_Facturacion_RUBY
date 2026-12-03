@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.2] - 2026-12-02
+
+### Fixed
+- RUC del proveedor del sistema: el campo adicional se llama **"RUC Proveedor"**, como dice el Anexo 26 de la
+  Ficha Técnica de Comprobantes Electrónicos Off-line v2.34 (Resolución NAC-DGERCGC26-00000027, art. 5).
+  Antes se escribía `RUCProveedorSistema`, un nombre que el SRI no reconoce.
+
 ## [0.2.1] - 2026-11-26
 
 ### Changed

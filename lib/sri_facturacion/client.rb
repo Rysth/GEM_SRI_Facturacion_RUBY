@@ -147,7 +147,8 @@ module SriFacturacion
 
     private
 
-    PROVEEDOR_CAMPO = "RUCProveedorSistema"
+    # Nombre exacto del Anexo 26 de la Ficha Técnica Off-line v2.34 (SRI).
+    PROVEEDOR_CAMPO = "RUC Proveedor"
 
     # Resolución NAC-DGERCGC26-00000027: el RUC del proveedor del sistema va en
     # infoAdicional, salvo que el comprobante ya lo traiga.

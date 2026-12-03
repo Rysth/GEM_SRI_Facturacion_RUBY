@@ -143,7 +143,7 @@ signer.belongs_to?("1712345678001") # => true (persona natural: cédula + 001)
 
 config = SriFacturacion::Configuration.new.tap do |c|
   c.ambiente = "1"
-  c.proveedor_ruc = "1790000000001" # RUCProveedorSistema en infoAdicional
+  c.proveedor_ruc = "1790000000001" # campoAdicional nombre="RUC Proveedor" en infoAdicional
   c.ride_footer = "RIDE generado por Mi Sistema"
 end
 client = SriFacturacion::Client.new(config: config, signer: signer)
